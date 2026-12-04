@@ -222,6 +222,7 @@ func main() {
 		protected.GET("/transactions/upload/status", uploadHandler.UploadStatus)
 		protected.GET("/transactions", txHandler.List)
 		protected.GET("/transactions/summary", txHandler.Summary)
+		protected.GET("/transactions/runway", txHandler.Runway)
 
 		// Billing (Razorpay)
 		if cfg.BillingEnabled() {

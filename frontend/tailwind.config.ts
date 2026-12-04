@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         // ─── Core Palette ────────────────────────────
-        background: "#060608",
+        background: "#05070a",
         surface: {
           DEFAULT: "#0C0D10",
           elevated: "#111216",
@@ -57,7 +57,7 @@ const config: Config = {
         glow: "rgba(99,102,241,0.15)",
       },
       fontFamily: {
-        sans: ['var(--font-geist)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'monospace'],
       },
       borderRadius: {
