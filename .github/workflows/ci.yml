@@ -134,12 +134,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Detect secrets
-        uses: trufflesecurity/trufflehog@v3.88.0
+        uses: trufflesecurity/trufflehog@main
         with:
           extra_args: --only-verified
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
           scan-ref: '.'
@@ -165,12 +165,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build ${{ matrix.service }}
-        run: docker build -t finflow-${{ matrix.service }}:${{ github.sha }} ./${{ matrix.service }}
+        run: |
+          if [ "${{ matrix.service }}" = "api" ]; then
+            docker build -f api/Dockerfile -t finflow-api:${{ github.sha }} .
+          else
+            docker build -t finflow-${{ matrix.service }}:${{ github.sha }} ./${{ matrix.service }}
+          fi
 
   # ─── Dependency Review (PRs only) ──────────────────────
   dependency-review:
     name: Dependency Review
     if: github.event_name == 'pull_request'
+    # Needs "Dependency graph" enabled in repo settings; do not block merges until it is.
+    continue-on-error: true
     runs-on: ubuntu-latest
     permissions:
       contents: read
