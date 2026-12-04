@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { fadeSlideUp } from '@/lib/motion'
+import { Tilt } from '@/components/ui/tilt'
 
 interface MetricCardProps {
   title: string
@@ -76,13 +77,8 @@ export default function MetricCard({
   }
 
   return (
-    <motion.div
-      variants={fadeSlideUp}
-      initial="hidden"
-      animate="visible"
-      transition={{ delay }}
-      className="glass-card rounded-2xl p-5 cursor-glow-area group hover:border-white/[0.08] transition-[background-color,border-color,box-shadow,color,opacity] duration-300"
-    >
+    <motion.div variants={fadeSlideUp} initial="hidden" animate="visible" transition={{ delay }}>
+    <Tilt className="hud rounded-sm p-5 cursor-glow-area group">
       {/* Header row */}
       <div className="flex items-center justify-between mb-3">
         <span className="text-[11px] font-semibold text-text-muted uppercase tracking-wider">
@@ -111,6 +107,7 @@ export default function MetricCard({
           <span>{trendLabel}</span>
         </div>
       )}
+    </Tilt>
     </motion.div>
   )
 }
