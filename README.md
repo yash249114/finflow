@@ -1,50 +1,47 @@
 <div align="center">
 
-# FinFlow
+<img src="assets/banner.svg" alt="FinFlow - AI-native financial intelligence platform" width="100%"/>
 
-### AI-Native Financial Intelligence Platform
-
-**Production-grade SaaS that ingests messy bank CSVs, auto-categorizes every transaction with ML, forecasts cash flow with Holt-Winters time-series analysis, and gives founders a CFO-level AI copilot — all in a real-time dashboard.**
-
----
+**Production-grade SaaS that ingests messy bank CSVs, auto-categorizes every transaction with ML, forecasts cash flow with Holt-Winters time-series analysis, and gives founders a CFO-level AI copilot, all in a real-time dashboard.**
 
 [![CI](https://github.com/yash249114/finflow/actions/workflows/ci.yml/badge.svg)](https://github.com/yash249114/finflow/actions/workflows/ci.yml)
-[![Go](https://img.shields.io/badge/Go-1.24-00ADD8?logo=go)](https://go.dev)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python)](https://python.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Go](https://img.shields.io/badge/Go-1.24-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js)](https://nextjs.org)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://python.org)
+[![Redis](https://img.shields.io/badge/Redis-cache-DC382D?logo=redis&logoColor=white)](https://redis.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
 
-[Live Demo](https://finflow-3js0lbb1a-yash249114s-projects.vercel.app) · [API Docs](docs/API.md) · [Architecture](docs/Architecture.md) · [Contributing](docs/Contributing.md)
+[API Docs](docs/API.md) · [Architecture](docs/Architecture.md) · [Deployment](docs/DEPLOYMENT.md) · [Testing](docs/TESTING.md) · [Contributing](docs/Contributing.md)
 
 </div>
 
 ---
 
-## Demo
+## At a glance
 
-> **Upload any bank CSV → Watch ML categorize every transaction in real-time → See your 90-day cash flow forecast → Ask the AI copilot anything about your finances.**
+| | |
+|---|---|
+| **118x faster** | Redis caching: 3,700 ms to 31 ms |
+| **97.4%** | Transaction categorization accuracy (TF-IDF + Logistic Regression, 326 labeled examples, 10 categories) |
+| **<50 ms** | ML categorization latency |
+| **30 / 60 / 90 days** | Holt-Winters cash-flow forecast horizons with confidence bands |
+| **3 services** | Go API gateway, FastAPI ML service, Next.js dashboard |
 
+## How it flows
+
+```mermaid
+flowchart LR
+    U[Bank CSV] --> P[Go CSV parser]
+    P --> M[FastAPI ML service<br/>TF-IDF + LogReg]
+    M --> D[(PostgreSQL)]
+    D --> F[Holt-Winters forecast<br/>Redis cached]
+    D --> W[Next.js dashboard<br/>Recharts]
+    F --> W
+    D --> A[AI copilot<br/>plan-tiered LLM routing]
+    A --> W
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│  Upload ──► Categorize ──► Dashboard ──► Forecast ──► AI Chat   │
-│  CSV        ML (TF-IDF     Recharts      Holt-Winters  GPT/Claude│
-│  Parser     + LogReg)      Charts        30/60/90 days  /Gemini  │
-└─────────────────────────────────────────────────────────────────┘
-```
 
-![Dashboard Screenshot](docs/images/dashboard.png)
-![Forecast Screenshot](docs/images/forecast.png)
-![Copilot Screenshot](docs/images/copilot.png)
-
----
-
-## Live Deployment
-
-| Service | URL | Stack |
-|---------|-----|-------|
-| **Frontend** | [finflow-3js0lbb1a-yash249114s-projects.vercel.app](https://finflow-3js0lbb1a-yash249114s-projects.vercel.app) | Next.js 14 (Vercel) |
-| **API** | [finflow-api-axvw.onrender.com](https://finflow-api-axvw.onrender.com) | Go / Gin (Render) |
-| **ML Service** | [finflow-ml.onrender.com](https://finflow-ml.onrender.com) | FastAPI / scikit-learn (Render) |
+> Hosted preview links from earlier versions of this README are no longer listed because they were not reachable when this README was last updated. To see it running, follow the Quick Start below.
 
 ---
 
@@ -59,7 +56,7 @@
 | **Anomaly Detection** | Automatic flagging of unusual spending patterns using statistical deviation analysis. |
 | **Real-Time Dashboard** | Recharts-powered analytics: cash flow charts, category breakdowns, financial health score, recent transactions. |
 | **AIOps Self-Healing** | Telemetry-driven incident detection, auto-retry, GitHub issue drafting, email alerts, and health scoring (0-100). |
-| **Billing** | 3-tier SaaS billing via Razorpay withh regional pricing (10 currencies), checkout, portal, and webhook idempotency. |
+| **Billing** | 3-tier SaaS billing via Razorpay with regional pricing (10 currencies), checkout, portal, and webhook idempotency. |
 | **Security** | JWT auth (cookie + Bearer), CSRF protection, 10 security headers, rate limiting (sliding window), path traversal prevention. |
 | **Admin Panel** | User management, system health monitoring, AIOps dashboard for platform operators. |
 
