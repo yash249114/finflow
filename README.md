@@ -199,6 +199,20 @@ npm run dev
 
 ---
 
+## Demo Account (for interviews)
+
+Create or reset a confirmed demo user on the top plan (MAX / Diamond) with about 6 months of sample data:
+
+```bash
+cd frontend
+NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... DATABASE_URL=... \
+DEMO_EMAIL=demo@finflow.app DEMO_PASSWORD='<your-strong-password>' npm run seed:demo
+```
+
+Log in at `/login` with that email and password. The password is never stored in the repo. Full audit steps are in [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
+
+---
+
 ## Folder Structure
 
 ```

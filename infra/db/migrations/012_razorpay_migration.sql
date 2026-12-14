@@ -2,7 +2,16 @@
 -- Migrates from Lemon Squeezy to Razorpay billing
 
 -- Rename LemonSqueezy customer ID column to Razorpay
-ALTER TABLE users RENAME COLUMN lemonsqueezy_customer_id TO razorpay_customer_id;
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns
+               WHERE table_name = 'users' AND column_name = 'lemonsqueezy_customer_id')
+       AND NOT EXISTS (SELECT 1 FROM information_schema.columns
+               WHERE table_name = 'users' AND column_name = 'razorpay_customer_id') THEN
+        ALTER TABLE users RENAME COLUMN lemonsqueezy_customer_id TO razorpay_customer_id;
+    END IF;
+END $$;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS razorpay_customer_id VARCHAR(255);
 
 -- Add Razorpay-specific columns
 ALTER TABLE users ADD COLUMN IF NOT EXISTS razorpay_order_id VARCHAR(255);

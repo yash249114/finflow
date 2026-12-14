@@ -1,6 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  async redirects() {
+    return [
+      { source: '/features', destination: '/#features', permanent: false },
+      { source: '/pricing', destination: '/#pricing', permanent: false },
+      { source: '/max', destination: '/#max', permanent: false },
+      { source: '/signup', destination: '/register', permanent: false },
+      { source: '/sign-up', destination: '/register', permanent: false },
+      { source: '/signin', destination: '/login', permanent: false },
+      { source: '/sign-in', destination: '/login', permanent: false },
+      { source: '/billing', destination: '/settings/billing', permanent: false },
+      { source: '/profile', destination: '/settings/profile', permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

@@ -61,7 +61,7 @@ func Auth(jwtService *jwt.Service, userRepo *db.UserRepo) gin.HandlerFunc {
 		rdb, hasRedis := c.Get("redis")
 		var found bool
 		if hasRedis {
-			if redisClient, ok := rdb.(*redis.Client); ok {
+			if redisClient, ok := rdb.(*redis.Client); ok && redisClient != nil {
 				val, err := redisClient.Get(context.Background(), "user:"+userID).Bytes()
 				if err == nil {
 					var cached userCacheEntry
@@ -77,6 +77,14 @@ func Auth(jwtService *jwt.Service, userRepo *db.UserRepo) gin.HandlerFunc {
 
 		if !found {
 			user, err := userRepo.GetByID(c.Request.Context(), userID)
+			if err == nil && user == nil {
+				// First API call from a Supabase-authenticated user: provision their profile row.
+				if ensureErr := userRepo.EnsureUser(c.Request.Context(), userID, claims.Email); ensureErr != nil {
+					log.Warn().Err(ensureErr).Str("user_id", userID).Msg("auto-provisioning user failed")
+				} else {
+					user, err = userRepo.GetByID(c.Request.Context(), userID)
+				}
+			}
 			if err != nil || user == nil {
 				log.Warn().Err(err).Str("user_id", userID).Msg("user profile not found in db")
 				c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "user profile not found"})
@@ -89,7 +97,7 @@ func Auth(jwtService *jwt.Service, userRepo *db.UserRepo) gin.HandlerFunc {
 
 			// Cache in Redis for 5 minutes (best-effort)
 			if hasRedis {
-				if redisClient, ok := rdb.(*redis.Client); ok {
+				if redisClient, ok := rdb.(*redis.Client); ok && redisClient != nil {
 					if data, err := json.Marshal(userCacheEntry{
 						ID:    user.ID,
 						Email: user.Email,
