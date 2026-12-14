@@ -86,7 +86,7 @@ flowchart LR
 │  OpenAI (GPT-4o) · Anthropic (Claude 3.5) · Google (Gemini)  │
 ├──────────────────────────────────────────────────────────────┤
 │                     SECURITY & OBSERVABILITY                 │
-│  Supabase Auth · Google reCAPTCHA · TruffleHog · Trivy       │
+│  Supabase Auth · TruffleHog · Trivy       │
 │  CodeQL · GitLeaks · AIOps (self-healing telemetry)          │
 └──────────────────────────────────────────────────────────────┘
 ```

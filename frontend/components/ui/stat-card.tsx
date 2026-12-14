@@ -1,3 +1,6 @@
+"use client";
+
+import { Tilt } from "@/components/ui/tilt";
 import React from "react";
 import { ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 
@@ -19,7 +22,7 @@ export default function StatCard({
   trendValue,
 }: StatCardProps) {
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 hover:scale-[1.01] transition-transform duration-200 shadow-lg">
+    <Tilt className="hud p-6">
       <div className="flex justify-between items-start">
         <span className="text-sm font-medium text-text-muted">{title}</span>
         {icon && <div className="text-primary">{icon}</div>}
@@ -52,6 +55,6 @@ export default function StatCard({
           {subtitle && <span className="text-text-muted">{subtitle}</span>}
         </div>
       )}
-    </div>
+    </Tilt>
   );
 }

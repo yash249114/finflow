@@ -165,12 +165,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build ${{ matrix.service }}
-        run: docker build -t finflow-${{ matrix.service }}:${{ github.sha }} ./${{ matrix.service }}
+        run: |
+          if [ "${{ matrix.service }}" = "api" ]; then
+            docker build -f api/Dockerfile -t finflow-api:${{ github.sha }} .
+          else
+            docker build -t finflow-${{ matrix.service }}:${{ github.sha }} ./${{ matrix.service }}
+          fi
 
   # ─── Dependency Review (PRs only) ──────────────────────
   dependency-review:
     name: Dependency Review
     if: github.event_name == 'pull_request'
+    # Needs "Dependency graph" enabled in repo settings; do not block merges until it is.
+    continue-on-error: true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -224,12 +231,14 @@ jobs:
       - docker
     steps:
       - name: Check status
+        env:
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "## FinFlow CI Results" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
-          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
-          for job in api-test ml-test frontend-lint security sast gitleaks docker; do
-            status="${{ needs.$job.result }}"
-            echo "| $job | $status |" >> $GITHUB_STEP_SUMMARY
-          done
+          {
+            echo "## FinFlow CI Results"
+            echo ""
+            echo "| Job | Status |"
+            echo "|-----|--------|"
+            echo "$NEEDS" | jq -r 'to_entries[] | "| \(.key) | \(.value.result) |"'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null

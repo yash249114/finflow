@@ -100,7 +100,7 @@ docker compose down -v       # Stop + remove volumes (data loss!)
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
 | `NEXT_PUBLIC_ADMIN_EMAIL` | Admin user email |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA site key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only; enables username login and instant signup |
 
 4. Deploy — Vercel auto-detects Next.js and deploys
 

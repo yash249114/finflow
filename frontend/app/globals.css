@@ -12,7 +12,7 @@
   body {
     background-color: #060608;
     color: #F9FAFB;
-    font-family: var(--font-geist), system-ui, sans-serif;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     position: relative;
@@ -360,4 +360,95 @@ body::before {
   opacity: 0.015;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+/* ─── Mission-control 3D system ─────────────────────────── */
+:root {
+  --mc-accent: 125 211 252;
+  --mc-warm: 251 146 60;
+}
+
+.btn-3d {
+  transform-style: preserve-3d;
+  transform: perspective(600px) translateZ(0);
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 160ms, background-color 160ms;
+  letter-spacing: 0.02em;
+}
+.btn-3d:hover:not(:disabled) {
+  transform: perspective(600px) translateY(-2px) rotateX(6deg) translateZ(6px);
+}
+.btn-3d:active:not(:disabled) {
+  transform: perspective(600px) translateY(1px) rotateX(0deg) translateZ(0);
+}
+.btn-3d-primary {
+  background: linear-gradient(180deg, #f8fafc, #cbd5e1);
+  color: #05070a;
+  box-shadow: 0 4px 0 #64748b, 0 10px 24px rgba(var(--mc-accent) / 0.25), inset 0 1px 0 #fff;
+}
+.btn-3d-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 0 #64748b, 0 16px 34px rgba(var(--mc-accent) / 0.4), inset 0 1px 0 #fff;
+}
+.btn-3d-primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 #64748b, 0 4px 10px rgba(var(--mc-accent) / 0.2), inset 0 1px 0 #fff;
+}
+.btn-3d-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 0 rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.btn-3d-secondary:hover:not(:disabled) {
+  background: rgba(var(--mc-accent) / 0.1);
+  border-color: rgb(var(--mc-accent) / 0.6);
+  box-shadow: 0 6px 0 rgba(var(--mc-accent) / 0.25), 0 16px 34px rgba(var(--mc-accent) / 0.2);
+}
+.btn-3d-secondary:active:not(:disabled) {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* HUD panel: corner brackets + scanline hairline */
+.hud {
+  position: relative;
+  background: linear-gradient(180deg, rgba(10, 14, 22, 0.7), rgba(6, 8, 12, 0.7));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgb(var(--mc-accent) / 0.8);
+  pointer-events: none;
+}
+.hud::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.hud::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.telemetry {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--mc-accent) / 0.85);
+}
+
+.scene-fallback {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(var(--mc-accent) / 0.18), transparent 45%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 60px, rgba(var(--mc-accent) / 0.08) 61px 62px);
+}
+
+.grid-floor {
+  background-image:
+    linear-gradient(rgba(var(--mc-accent) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--mc-accent) / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 70%);
+  transform: perspective(700px) rotateX(58deg) scale(2.2);
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d, .btn-3d:hover:not(:disabled), .btn-3d:active:not(:disabled) { transform: none; transition: none; }
 }

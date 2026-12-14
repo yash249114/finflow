@@ -29,9 +29,6 @@ export default function Home() {
       {/* CORE FEATURES - product demonstration sections */}
       <Features />
 
-      {/* FEATURES - detailed feature showcase */}
-      <Features />
-
       {/* PRICING */}
       <Pricing />
 

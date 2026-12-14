@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geist.className} ${geistMono.className} font-sans bg-background text-text-primary antialiased`}>
+      <body className={`${geist.variable} ${geistMono.variable} font-sans bg-background text-text-primary antialiased`}>
         <AuthProvider>
           {children}
           <Toaster theme="dark" closeButton />

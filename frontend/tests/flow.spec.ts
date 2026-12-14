@@ -20,40 +20,20 @@ async function goto(page: Page, path: string) {
   await page.goto(path, { waitUntil: 'domcontentloaded' });
 }
 
-async function registerAndConfirm(page: Page, apiRequest: import('@playwright/test').APIRequestContext) {
+async function registerAndConfirm(page: Page, _apiRequest: import('@playwright/test').APIRequestContext) {
   await goto(page, '/register');
-  await page.locator('input[name="email"], input[type="email"]').fill(email);
-  const pw = page.locator('input[name="password"], input[type="password"]').first();
-  await pw.fill(password);
-  // Confirm password field if present
-  const confirm = page.locator('input[name="confirm_password"], input[placeholder*="Confirm"]');
-  if (await confirm.count()) await confirm.fill(password);
-
-  // reCAPTCHA is bypassed automatically when NEXT_PUBLIC_RECAPTCHA_SITE_KEY is unset.
-  await page.getByRole('button', { name: /sign up|register|create account/i }).click();
-
-  // Auto-confirm the OTP via the test-only endpoint when enabled (E2E_OTP_AUTO=1).
-  if (process.env.E2E_OTP_AUTO === '1') {
-    const confirmRes = await apiRequest.post(`${BASE}/api/e2e/confirm-signup`, {
-      data: { email, password },
-    });
-    if (!confirmRes.ok()) {
-      console.warn(`[e2e] OTP auto-confirm failed: ${await confirmRes.text()}`);
-    }
-  } else {
-    // Otherwise wait for the verification surface (code input or "check your email").
-    await expect(
-      page.locator('text=/verify|otp|code|check your (email|inbox)/i').first()
-    ).toBeVisible({ timeout: 15000 });
-    console.warn('[e2e] OTP confirmation requires E2E_OTP_AUTO=1 or manual verification');
-  }
+  await page.locator('input[name="username"]').fill(`user${Date.now()}`);
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(password);
+  await page.locator('input[name="confirmPassword"]').fill(password);
+  await page.getByRole('button', { name: /sign up/i }).click();
 }
 
 async function login(page: Page) {
   await goto(page, '/login');
-  await page.locator('input[name="email"], input[type="email"]').fill(email);
-  await page.locator('input[name="password"], input[type="password"]').first().fill(password);
-  await page.getByRole('button', { name: /log ?in|sign ?in/i }).click();
+  await page.locator('input[name="identifier"]').fill(email);
+  await page.locator('input[name="password"]').fill(password);
+  await page.getByRole('button', { name: /sign in/i }).click();
   await expect(page).toHaveURL(/\/dashboard/, { timeout: 20000 });
 }
 

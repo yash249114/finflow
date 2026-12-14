@@ -9,6 +9,7 @@ import {
   ArrowLeftRight,
   TrendingUp,
   Sparkles,
+  Rocket,
 } from "lucide-react";
 import Logo from "@/components/ui/logo";
 import { useAuth } from "@/lib/auth-context";
@@ -22,6 +23,7 @@ const navLinks = [
     icon: TrendingUp,
     gated: "pro" as const,
   },
+  { name: "Runway", href: "/runway", icon: Rocket },
   {
     name: "AI Copilot",
     href: "/copilot",

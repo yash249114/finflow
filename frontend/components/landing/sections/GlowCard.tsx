@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Tilt } from "@/components/ui/tilt";
 
 interface GlowCardProps {
   children: React.ReactNode;
@@ -9,13 +9,8 @@ interface GlowCardProps {
 
 export function GlowCard({ children, className = "" }: GlowCardProps) {
   return (
-    <motion.div
-      className={`relative glass-card rounded-2xl overflow-hidden ${className}`}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.3 }}
-    >
-      <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500" />
-      <div className="relative">{children}</div>
-    </motion.div>
+    <Tilt className={`hud overflow-hidden ${className}`}>
+      <div className="relative [transform:translateZ(24px)]">{children}</div>
+    </Tilt>
   );
 }

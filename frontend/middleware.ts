@@ -78,17 +78,6 @@ export async function middleware(request: NextRequest) {
       return redirectResponse
     }
 
-    if (!user.email_confirmed_at) {
-      const loginUrl = new URL('/login', request.url)
-      loginUrl.search = `?error=email-not-confirmed`
-      
-      const redirectResponse = NextResponse.redirect(loginUrl)
-      response.cookies.getAll().forEach((cookie) => {
-        redirectResponse.cookies.set(cookie)
-      })
-      return redirectResponse
-    }
-
     // Role verification for /admin path
     if (pathname.startsWith('/admin')) {
       const isAdmin = user.email === ADMIN_EMAIL || user.user_metadata?.role === 'admin'
@@ -103,7 +92,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if (isAuthPath && user && user.email_confirmed_at) {
+  if (isAuthPath && user) {
     const redirectUrl = new URL('/dashboard', request.url)
     const redirectResponse = NextResponse.redirect(redirectUrl)
     response.cookies.getAll().forEach((cookie) => {
