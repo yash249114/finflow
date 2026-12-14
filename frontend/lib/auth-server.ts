@@ -4,7 +4,8 @@ import { createClient, type SupabaseClient, type User } from "@supabase/supabase
 import { cookies } from "next/headers";
 
 export const USERNAME_RE = /^[a-z0-9][a-z0-9_.]{2,23}$/;
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
+export const isEmail = (v: string) => v.length <= 254 && EMAIL_SHAPE.test(v);
 
 export function adminClient(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

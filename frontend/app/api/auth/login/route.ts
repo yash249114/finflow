@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { adminClient, clientIp, EMAIL_RE, findUserByUsername, sessionClient, tooMany } from "@/lib/auth-server";
+import { adminClient, clientIp, isEmail, findUserByUsername, sessionClient, tooMany } from "@/lib/auth-server";
 
 const BAD = { error: "Invalid username/email or password." };
 
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   let email = identifier;
-  if (!EMAIL_RE.test(identifier)) {
+  if (!isEmail(identifier)) {
     const admin = adminClient();
     if (!admin) {
       return NextResponse.json({ error: "Username login is not configured. Use your email." }, { status: 501 });

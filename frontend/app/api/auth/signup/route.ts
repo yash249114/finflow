@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   adminClient,
   clientIp,
-  EMAIL_RE,
+  isEmail,
   findUserByUsername,
   sessionClient,
   tooMany,
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-  if (!EMAIL_RE.test(email)) {
+  if (!isEmail(email)) {
     return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
   }
   if (password.length < 8) {
