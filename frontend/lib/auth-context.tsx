@@ -49,7 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (session) {
         const sbUser = session.user
-        const plan = (sbUser.user_metadata?.plan || 'free') as 'free' | 'pro' | 'max'
+        const plan = (sbUser.app_metadata?.plan || sbUser.user_metadata?.plan || 'free') as 'free' | 'pro' | 'max'
         const email = sbUser.email || ''
 
         // Determine role: check metadata first, then fallback to admin email check
@@ -95,7 +95,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       async (event, session) => {
         if (session) {
           const sbUser = session.user
-          const plan = (sbUser.user_metadata?.plan || 'free') as 'free' | 'pro' | 'max'
+          const plan = (sbUser.app_metadata?.plan || sbUser.user_metadata?.plan || 'free') as 'free' | 'pro' | 'max'
           const email = sbUser.email || ''
 
           let role: UserRole = 'user'

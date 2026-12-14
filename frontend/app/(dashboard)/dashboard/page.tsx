@@ -127,7 +127,7 @@ export default function DashboardPage() {
           setTransactions(fetchedTx);
         }
 
-        if (user.plan === "pro") {
+        if (user.plan !== "free") {
           try {
             const forecastRes = await fetch(`${API_URL}/api/v1/forecast?horizon=30`, {
               method: "GET",
@@ -169,7 +169,7 @@ export default function DashboardPage() {
       amount: parseFloat(dailyMap[date].toFixed(2)),
     }));
 
-    if (user?.plan === "pro" && forecast.length > 0) {
+    if (user?.plan !== "free" && forecast.length > 0) {
       const lastHistDate = chartData.length > 0 ? new Date(chartData[chartData.length - 1].date) : new Date();
 
       forecast.forEach((f) => {
@@ -407,10 +407,10 @@ export default function DashboardPage() {
                   />
                   <ReferenceLine y={0} stroke="rgba(255,255,255,0.06)" strokeWidth={1} />
                   <Area type="monotone" dataKey="amount" stroke="#6366F1" strokeWidth={2} fillOpacity={1} fill="url(#cashFlowGrad)" />
-                  {user?.plan === "pro" && (
+                  {user?.plan !== "free" && (
                     <Line type="monotone" dataKey="predicted" stroke="#8B5CF6" strokeWidth={2} strokeDasharray="6 3" dot={false} />
                   )}
-                  {user?.plan === "pro" && (
+                  {user?.plan !== "free" && (
                     <Area type="monotone" dataKey="upper" stroke="none" fill="#8B5CF6" fillOpacity={0.06} />
                   )}
                 </ComposedChart>

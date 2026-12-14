@@ -51,7 +51,29 @@ Ensure your normal response answers the user's questions clearly, and place the 
 
 export async function POST(req: NextRequest) {
   try {
-    const { message, history, userId, plan } = await req.json();
+    const body = await req.json();
+    const { message, history } = body;
+    let userId: string | undefined = body.userId;
+    let plan: string = body.plan || "free";
+
+    // Derive identity and plan from the Supabase session, never from the request body.
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+    const supabaseAnon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    if (supabaseUrl && supabaseAnon && !supabaseUrl.includes("placeholder")) {
+      const authHeader = req.headers.get("authorization");
+      if (!authHeader?.startsWith("Bearer ")) {
+        return NextResponse.json({ error: "authentication required" }, { status: 401 });
+      }
+      const userRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+        headers: { apikey: supabaseAnon, Authorization: authHeader },
+      });
+      if (!userRes.ok) {
+        return NextResponse.json({ error: "invalid or expired session" }, { status: 401 });
+      }
+      const sbUser = await userRes.json();
+      userId = sbUser.id;
+      plan = sbUser.app_metadata?.plan || sbUser.user_metadata?.plan || "free";
+    }
 
     if (!message) {
       return NextResponse.json({ error: "Message is required" }, { status: 400 });

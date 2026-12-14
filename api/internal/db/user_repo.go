@@ -21,7 +21,7 @@ func NewUserRepo(pool *pgxpool.Pool) *UserRepo {
 func (r *UserRepo) GetByID(ctx context.Context, id string) (*models.User, error) {
 	user := &models.User{}
 	err := r.pool.QueryRow(ctx,
-		`SELECT id, email, full_name, plan, razorpay_customer_id,
+		`SELECT id, email, COALESCE(full_name, ''), plan, razorpay_customer_id,
 		        subscription_status, subscription_id, subscription_item_id, variant_id,
 		        billing_cycle, plan_name, trial_starts_at, trial_ends_at,
 		        current_period_starts_at, current_period_ends_at, cancel_at_period_end,
@@ -71,7 +71,7 @@ func (r *UserRepo) UpdateRazorpayCustomerID(ctx context.Context, userID, custome
 func (r *UserRepo) GetByRazorpayCustomerID(ctx context.Context, customerID string) (*models.User, error) {
 	user := &models.User{}
 	err := r.pool.QueryRow(ctx,
-		`SELECT id, email, full_name, plan, razorpay_customer_id, created_at
+		`SELECT id, email, COALESCE(full_name, ''), plan, razorpay_customer_id, created_at
 		 FROM users WHERE razorpay_customer_id = $1`,
 		customerID,
 	).Scan(&user.ID, &user.Email, &user.FullName, &user.Plan, &user.RazorpayCustomerID, &user.CreatedAt)
@@ -167,4 +167,22 @@ func (r *UserRepo) GetTransactionCount(ctx context.Context, userID string) (int,
 		return 0, fmt.Errorf("counting transactions: %w", err)
 	}
 	return count, nil
+}
+
+// EnsureUser provisions a users row for an authenticated Supabase identity on first API call.
+// Supabase owns credentials, so password_hash is left empty. Existing rows are untouched.
+func (r *UserRepo) EnsureUser(ctx context.Context, id, email string) error {
+	if email == "" {
+		return fmt.Errorf("ensuring user: email missing from token")
+	}
+	_, err := r.pool.Exec(ctx,
+		`INSERT INTO users (id, email, password_hash, full_name, plan)
+		 VALUES ($1, $2, '', '', 'free')
+		 ON CONFLICT DO NOTHING`,
+		id, email,
+	)
+	if err != nil {
+		return fmt.Errorf("ensuring user: %w", err)
+	}
+	return nil
 }

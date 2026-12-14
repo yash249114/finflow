@@ -53,7 +53,7 @@ interface Transaction {
 
 export default function ForecastPage() {
   const { user } = useAuth();
-  const plan = (user?.plan || "free") as "free" | "pro";
+  const plan = (user?.plan || "free") as "free" | "pro" | "max";
   const [horizon, setHorizon] = useState<30 | 60 | 90>(30);
   const [forecast, setForecast] = useState<ForecastPoint[]>([]);
   const [summary, setSummary] = useState<ForecastSummary | null>(null);
@@ -70,7 +70,7 @@ export default function ForecastPage() {
   useEffect(() => {
     if (!user) return;
 
-    if (user.plan === "pro") {
+    if (user.plan !== "free") {
       const fetchHistorical = async () => {
         setLoading(true);
         setError(null);
@@ -99,7 +99,7 @@ export default function ForecastPage() {
 
   // Fetch forecast data when plan='pro' or horizon updates
   useEffect(() => {
-    if (plan !== "pro") return;
+    if (plan === "free") return;
 
     const fetchForecast = async () => {
       setForecastLoading(true);

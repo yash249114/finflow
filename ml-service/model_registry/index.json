@@ -119,6 +119,36 @@
       "description": "",
       "artifact_path": "",
       "checksum": ""
+    },
+    {
+      "model_id": "30446cfd-48ab-4e53-8315-b9d23f2df8f1",
+      "name": "classifier",
+      "model_type": "logistic_regression",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4443374,
+      "updated_at": 1797239692.4443378,
+      "trained_at": 1797239692.446795,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "max_iter": 1000,
+        "C": 1.0
+      },
+      "metrics": {
+        "accuracy": 0.85,
+        "confidence_score": 0.8,
+        "f1": 0.82
+      },
+      "tier": "blue",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
     }
   ],
   "classifier:lightgbm": [
@@ -221,6 +251,36 @@
       "created_at": 1784806404.5430028,
       "updated_at": 1784806404.5430028,
       "trained_at": 1784806404.5499651,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "n_estimators": 500,
+        "learning_rate": 0.1
+      },
+      "metrics": {
+        "accuracy": 0.91,
+        "confidence_score": 0.88,
+        "f1": 0.89
+      },
+      "tier": "emerald",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
+    },
+    {
+      "model_id": "93215f5b-07e3-4710-a78d-622495eaebf3",
+      "name": "classifier",
+      "model_type": "lightgbm",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4489853,
+      "updated_at": 1797239692.4489856,
+      "trained_at": 1797239692.4509964,
       "deployed_at": null,
       "training_rows": 0,
       "training_features": 0,
@@ -363,6 +423,36 @@
       "description": "",
       "artifact_path": "",
       "checksum": ""
+    },
+    {
+      "model_id": "7a47b863-f7ae-4d83-a9f6-c7bfeda222d4",
+      "name": "classifier",
+      "model_type": "xgboost",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4530988,
+      "updated_at": 1797239692.4530993,
+      "trained_at": 1797239692.4552686,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "n_estimators": 500,
+        "max_depth": 6
+      },
+      "metrics": {
+        "accuracy": 0.95,
+        "confidence_score": 0.93,
+        "f1": 0.94
+      },
+      "tier": "diamond",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
     }
   ],
   "classifier:catboost": [
@@ -462,6 +552,35 @@
       "created_at": 1784806404.5679712,
       "updated_at": 1784806404.5679712,
       "trained_at": 1784806404.5733235,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "iterations": 500
+      },
+      "metrics": {
+        "accuracy": 0.95,
+        "confidence_score": 0.93,
+        "f1": 0.94
+      },
+      "tier": "diamond",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
+    },
+    {
+      "model_id": "435768ac-4fb3-4dd6-b6dc-592e1b7f6cc3",
+      "name": "classifier",
+      "model_type": "catboost",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4571164,
+      "updated_at": 1797239692.4571166,
+      "trained_at": 1797239692.4592648,
       "deployed_at": null,
       "training_rows": 0,
       "training_features": 0,
@@ -615,6 +734,39 @@
       "description": "",
       "artifact_path": "",
       "checksum": ""
+    },
+    {
+      "model_id": "3139ab1b-2e08-427e-8d7c-a7ef37486227",
+      "name": "forecaster",
+      "model_type": "arima",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4612525,
+      "updated_at": 1797239692.461253,
+      "trained_at": 1797239692.4633796,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "order": [
+          1,
+          1,
+          1
+        ]
+      },
+      "metrics": {
+        "accuracy": 0.85,
+        "confidence_score": 0.8,
+        "f1": 0.82
+      },
+      "tier": "blue",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
     }
   ],
   "forecaster:exponential_smoothing": [
@@ -714,6 +866,35 @@
       "created_at": 1784806404.5944307,
       "updated_at": 1784806404.5944307,
       "trained_at": 1784806404.6005373,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "trend": "add"
+      },
+      "metrics": {
+        "accuracy": 0.85,
+        "confidence_score": 0.8,
+        "f1": 0.82
+      },
+      "tier": "blue",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
+    },
+    {
+      "model_id": "2e7c5c5e-0754-4dff-8c21-015e39403e7b",
+      "name": "forecaster",
+      "model_type": "exponential_smoothing",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.465081,
+      "updated_at": 1797239692.4650815,
+      "trained_at": 1797239692.466511,
       "deployed_at": null,
       "training_rows": 0,
       "training_features": 0,
@@ -843,6 +1024,33 @@
       "description": "",
       "artifact_path": "",
       "checksum": ""
+    },
+    {
+      "model_id": "7aea87dd-6c82-40b1-a5b8-6255545241e5",
+      "name": "forecaster",
+      "model_type": "prophet",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4682395,
+      "updated_at": 1797239692.4682398,
+      "trained_at": 1797239692.4704068,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {},
+      "metrics": {
+        "accuracy": 0.91,
+        "confidence_score": 0.88,
+        "f1": 0.89
+      },
+      "tier": "emerald",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
     }
   ],
   "anomaly:isolation_forest": [
@@ -942,6 +1150,35 @@
       "created_at": 1784806404.6235404,
       "updated_at": 1784806404.6235404,
       "trained_at": 1784806404.6305404,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "n_estimators": 100
+      },
+      "metrics": {
+        "accuracy": 0.91,
+        "confidence_score": 0.88,
+        "f1": 0.89
+      },
+      "tier": "emerald",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
+    },
+    {
+      "model_id": "a508873e-a475-4f54-a8c3-9da931e9a1d7",
+      "name": "anomaly",
+      "model_type": "isolation_forest",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4725392,
+      "updated_at": 1797239692.4725394,
+      "trained_at": 1797239692.4749596,
       "deployed_at": null,
       "training_rows": 0,
       "training_features": 0,
@@ -1079,6 +1316,35 @@
       "description": "",
       "artifact_path": "",
       "checksum": ""
+    },
+    {
+      "model_id": "726671d1-e7e7-4a48-a011-48c3b9645a68",
+      "name": "anomaly",
+      "model_type": "zscore",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4771838,
+      "updated_at": 1797239692.477184,
+      "trained_at": 1797239692.4793897,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "threshold": 3.0
+      },
+      "metrics": {
+        "accuracy": 0.85,
+        "confidence_score": 0.8,
+        "f1": 0.82
+      },
+      "tier": "blue",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
     }
   ],
   "ensemble:ensemble": [
@@ -1178,6 +1444,35 @@
       "created_at": 1784806404.6517227,
       "updated_at": 1784806404.6517227,
       "trained_at": 1784806404.6597154,
+      "deployed_at": null,
+      "training_rows": 0,
+      "training_features": 0,
+      "hyperparameters": {
+        "ensemble_method": "stacking"
+      },
+      "metrics": {
+        "accuracy": 0.95,
+        "confidence_score": 0.93,
+        "f1": 0.94
+      },
+      "tier": "diamond",
+      "feature_names": [],
+      "target_name": "",
+      "parent_model_id": null,
+      "tags": [],
+      "description": "",
+      "artifact_path": "",
+      "checksum": ""
+    },
+    {
+      "model_id": "aae016ec-32a8-4236-ac4c-fb920166e3c2",
+      "name": "ensemble",
+      "model_type": "ensemble",
+      "version": 1,
+      "status": "production",
+      "created_at": 1797239692.4815934,
+      "updated_at": 1797239692.4815936,
+      "trained_at": 1797239692.4838102,
       "deployed_at": null,
       "training_rows": 0,
       "training_features": 0,

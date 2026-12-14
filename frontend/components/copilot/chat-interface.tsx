@@ -1,5 +1,7 @@
 "use client";
 
+import { getAuthHeaders } from "@/lib/supabase";
+
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -92,9 +94,7 @@ export default function ChatInterface() {
     try {
       const res = await fetch("/api/ai/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: await getAuthHeaders(),
         body: JSON.stringify({
           message: question,
           history,
